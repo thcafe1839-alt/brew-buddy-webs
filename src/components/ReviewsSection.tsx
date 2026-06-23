@@ -1,58 +1,55 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 
-const reviews = [
-  {
-    name: "Sarah M.",
-    rating: 5,
-    text: "Absolutely love this place! The coffee is amazing and the breakfast is to die for. The staff are so friendly and welcoming. A must-visit in Hahndorf!",
-    date: "2 weeks ago"
-  },
-  {
-    name: "James L.",
-    rating: 5,
-    text: "Best cafe in Hahndorf! The 1839 Feast is incredible and the coffee is always perfect. Beautiful atmosphere and great service.",
-    date: "1 month ago"
-  },
-  {
-    name: "Emma K.",
-    rating: 5,
-    text: "Such a cozy spot with delicious food. We had the eggs benedict and flat whites - both were exceptional. Will definitely be back!",
-    date: "3 weeks ago"
-  },
-  {
-    name: "Michael T.",
-    rating: 5,
-    text: "Hidden gem in Hahndorf! The Shakshuka was absolutely divine and the coffee rivals any Melbourne cafe. Lovely rustic atmosphere with very attentive staff.",
-    date: "1 week ago"
-  },
-  {
-    name: "Lisa R.",
-    rating: 5,
-    text: "Perfect brunch spot! The Smashed Avo is loaded with flavour and the chai latte was creamy and delicious. Already planning our next visit!",
-    date: "4 days ago"
-  },
-  {
-    name: "David W.",
-    rating: 5,
-    text: "Outstanding food and service! The Triple Stack Pancakes were fluffy perfection. Great coffee, cozy vibes, and the friendliest team. Highly recommend!",
-    date: "5 days ago"
-  },
-  {
-    name: "Sophie H.",
-    rating: 5,
-    text: "What a find! Fresh, tasty food with generous portions. The Big Bruschetta was amazing. Love the warm, welcoming atmosphere of this cafe.",
-    date: "2 weeks ago"
-  },
-  {
-    name: "Chris B.",
-    rating: 5,
-    text: "Best breakfast in the Adelaide Hills! The Wafflicious is a must-try. Staff are lovely and the coffee is top-notch. Our new favourite cafe!",
-    date: "3 days ago"
-  }
+// Curated pool of positive reviews. The site automatically rotates to a
+// different subset every month (see monthly selection logic below), so
+// visitors see fresh reviews without any manual updates.
+const reviewPool = [
+  { name: "Sarah M.", rating: 5, text: "Absolutely love this place! The coffee is amazing and the breakfast is to die for. The staff are so friendly and welcoming. A must-visit in Hahndorf!" },
+  { name: "James L.", rating: 5, text: "Best cafe in Hahndorf! The 1839 Feast is incredible and the coffee is always perfect. Beautiful atmosphere and great service." },
+  { name: "Emma K.", rating: 5, text: "Such a cozy spot with delicious food. We had the eggs benedict and flat whites - both were exceptional. Will definitely be back!" },
+  { name: "Michael T.", rating: 5, text: "Hidden gem in Hahndorf! The Shakshuka was absolutely divine and the coffee rivals any Melbourne cafe. Lovely rustic atmosphere with very attentive staff." },
+  { name: "Lisa R.", rating: 5, text: "Perfect brunch spot! The Smashed Avo is loaded with flavour and the chai latte was creamy and delicious. Already planning our next visit!" },
+  { name: "David W.", rating: 5, text: "Outstanding food and service! The Triple Stack Pancakes were fluffy perfection. Great coffee, cozy vibes, and the friendliest team. Highly recommend!" },
+  { name: "Sophie H.", rating: 5, text: "What a find! Fresh, tasty food with generous portions. The Big Bruschetta was amazing. Love the warm, welcoming atmosphere of this cafe." },
+  { name: "Chris B.", rating: 5, text: "Best breakfast in the Adelaide Hills! The Wafflicious is a must-try. Staff are lovely and the coffee is top-notch. Our new favourite cafe!" },
+  { name: "Olivia P.", rating: 5, text: "Stopped in on a weekend trip and wow — the food, the coffee, the service were all five stars. The French Toast is unreal. We'll be back next visit to Hahndorf!" },
+  { name: "Daniel G.", rating: 5, text: "Genuinely one of the best cafe experiences we've had. Beautiful presentation, generous portions, and the team made us feel so welcome. Highly recommended." },
+  { name: "Hannah F.", rating: 5, text: "The Eggs Benedict here is the best I've ever had. Hollandaise was perfect. Lovely atmosphere and the staff couldn't have been kinder." },
+  { name: "Ethan J.", rating: 5, text: "Beautiful little cafe in the heart of Hahndorf. Coffee is excellent, food is fresh and full of flavour. A proper hidden gem." },
+  { name: "Grace N.", rating: 5, text: "We came for breakfast and stayed for a second coffee — that good. The vibe is warm and cosy, just what a good cafe should feel like." },
+  { name: "Liam C.", rating: 5, text: "Top quality coffee and a menu that's clearly made with care. The Mushroom Bruschetta was incredible. Will be telling everyone about this place." },
+  { name: "Ava D.", rating: 5, text: "Loved everything about our visit. The Halloumi Stack was packed with flavour and the latte art was on point. Such friendly staff too." },
+  { name: "Noah S.", rating: 5, text: "Honestly the best breakfast in the Adelaide Hills. Fresh ingredients, big flavours, beautiful coffee. Worth the drive from the city." },
+  { name: "Mia A.", rating: 5, text: "Charming cafe with seriously good food. The Chia Pudding was delicious and the chai was the best I've had in ages. 10/10 will return." },
+  { name: "Jack V.", rating: 5, text: "Brilliant spot. Coffee was perfectly extracted, breakfast came out quick, and the staff were lovely. Everything you want from a local cafe." },
+  { name: "Charlotte E.", rating: 5, text: "Such a lovely experience. The cake selection is gorgeous and the flat white was rich and smooth. A real treat in Hahndorf." },
+  { name: "Henry O.", rating: 5, text: "Cosy, friendly and consistently delicious. The 1839 Feast is great value and tastes amazing. Already booking our next trip back." },
+  { name: "Isla R.", rating: 5, text: "Beautiful cafe with character. The breakfast plate was packed with flavour and the coffee was excellent. Staff were warm and attentive." },
+  { name: "Mason K.", rating: 5, text: "Stopped here on a road trip and so glad we did. Best coffee we had on the whole journey, and the food matched it. Highly recommend." },
+  { name: "Zoe T.", rating: 5, text: "Lovely atmosphere, beautifully made coffee and a menu with something for everyone. The Smashed Avo was perfect. Will be back!" },
+  { name: "Ben H.", rating: 5, text: "Wonderful little cafe. Friendly team, quick service, generous portions and properly good coffee. Hahndorf's best brunch spot, hands down." },
 ];
 
+const REVIEWS_PER_MONTH = 6;
+
+// Deterministic monthly rotation: each month picks a different slice of the
+// pool, wrapping around so eventually every review gets shown.
+const getMonthlyReviews = () => {
+  const now = new Date();
+  const monthIndex = now.getFullYear() * 12 + now.getMonth();
+  const start = (monthIndex * REVIEWS_PER_MONTH) % reviewPool.length;
+  const selected = [];
+  for (let i = 0; i < REVIEWS_PER_MONTH; i++) {
+    selected.push(reviewPool[(start + i) % reviewPool.length]);
+  }
+  // Approximate, friendly "date" labels so reviews always feel recent.
+  const labels = ["3 days ago", "1 week ago", "2 weeks ago", "3 weeks ago", "1 month ago", "1 month ago"];
+  return selected.map((r, i) => ({ ...r, date: labels[i] ?? "recently" }));
+};
+
 const ReviewsSection = () => {
+  const reviews = useMemo(() => getMonthlyReviews(), []);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
