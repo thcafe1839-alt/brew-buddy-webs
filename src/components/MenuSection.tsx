@@ -103,271 +103,67 @@ const cakesMenu: MenuSubcategory[] = [{
     price: "$6.90"
   }]
 }];
+const sz = (s: string, m: string) => [{ size: "Cup/Sml", price: s }, { size: "Mug/Med", price: m }];
+const p = (name: string, price: string, description?: string): MenuItem => ({ name, price, description });
 const beverageMenu: MenuSubcategory[] = [{
   title: "Coffee",
   note: "Extra shot, decaf, all alternative milks, any syrups add ons ($1.0)",
-  items: [{
-    name: "Latte",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$4.90"
-    }, {
-      size: "Mug/Med",
-      price: "$6.00"
-    }],
-    price: ""
-  }, {
-    name: "Flat White",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$4.90"
-    }, {
-      size: "Mug/Med",
-      price: "$6.00"
-    }],
-    price: ""
-  }, {
-    name: "Cappuccino",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$4.90"
-    }, {
-      size: "Mug/Med",
-      price: "$6.00"
-    }],
-    price: ""
-  }, {
-    name: "Long Black",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$4.80"
-    }, {
-      size: "Mug/Med",
-      price: "$5.80"
-    }],
-    price: ""
-  }, {
-    name: "Mocha",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$5.50"
-    }, {
-      size: "Mug/Med",
-      price: "$6.50"
-    }],
-    price: ""
-  }, {
-    name: "Dirty Chai",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$5.50"
-    }, {
-      size: "Mug/Med",
-      price: "$6.50"
-    }],
-    price: ""
-  }, {
-    name: "Espresso / Macchiato / Short Black",
-    price: "$4.00"
-  }, {
-    name: "Piccolo Latte / Long Macchiato",
-    price: "$4.60"
-  }]
+  items: [
+    { name: "Latte", sizes: sz("$5.00", "$6.20"), price: "" },
+    { name: "Flat White", sizes: sz("$5.00", "$6.20"), price: "" },
+    { name: "Cappuccino", sizes: sz("$5.00", "$6.20"), price: "" },
+    { name: "Long Black", sizes: sz("$4.80", "$5.80"), price: "" },
+    { name: "Mocha", sizes: sz("$5.60", "$6.60"), price: "" },
+    { name: "Dirty Chai", sizes: sz("$5.60", "$6.60"), price: "" },
+    { name: "Biscoff Latte", sizes: sz("$5.60", "$6.60"), price: "" },
+    { name: "Pistachio Latte", sizes: sz("$5.60", "$6.60"), price: "" },
+    p("Espresso / Macchiato / Short Black", "$4.00"),
+    p("Piccolo Latte / Long Macchiato", "$4.60"),
+  ]
 }, {
   title: "Iced Drinks",
-  items: [{
-    name: "Afogato",
-    price: "$5.00"
-  }, {
-    name: "Iced Long Black",
-    price: "$6.00"
-  }, {
-    name: "Iced Latte",
-    price: "$6.70"
-  }, {
-    name: "Iced Chai",
-    price: "$7.50"
-  }, {
-    name: "Iced Choc",
-    price: "$7.50"
-  }, {
-    name: "Iced Coffee",
-    price: "$7.50"
-  }, {
-    name: "Iced Biscoff Latte",
-    price: "$7.50"
-  }, {
-    name: "Iced Mocha",
-    price: "$7.90"
-  }, {
-    name: "Iced Dirty Chai",
-    price: "$7.90"
-  }, {
-    name: "Iced Matcha Latte",
-    price: "$7.90"
-  }, {
-    name: "Iced Strawberry Matcha",
-    price: "$8.50"
-  }]
+  items: [
+    p("Afogato", "$5.20"), p("Iced Long Black", "$6.20"), p("Iced Latte", "$7.00"),
+    p("Iced Chai / Choc / Coffee", "$7.60"), p("Iced Mocha / Dirty Chai", "$8.00"),
+    p("Iced Matcha", "$8.50"), p("Iced Strawberry Matcha", "$8.90"),
+    p("Iced Biscoff Latte", "$8.90"), p("Iced Pistachio Latte", "$8.90"),
+  ]
 }, {
   title: "Non-Coffee",
-  items: [{
-    name: "Hot Chocolate",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$4.90"
-    }, {
-      size: "Mug/Med",
-      price: "$6.00"
-    }],
-    price: ""
-  }, {
-    name: "Chai Latte",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$4.90"
-    }, {
-      size: "Mug/Med",
-      price: "$6.00"
-    }],
-    price: ""
-  }, {
-    name: "Matcha Latte",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$5.20"
-    }, {
-      size: "Mug/Med",
-      price: "$6.20"
-    }],
-    price: ""
-  }, {
-    name: "Beetroot Latte",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$5.20"
-    }, {
-      size: "Mug/Med",
-      price: "$6.20"
-    }],
-    price: ""
-  }, {
-    name: "Turmeric Latte",
-    sizes: [{
-      size: "Cup/Sml",
-      price: "$5.20"
-    }, {
-      size: "Mug/Med",
-      price: "$6.20"
-    }],
-    price: ""
-  }, {
-    name: "Kids Hot Chocolate",
-    price: "$4.50"
-  }]
+  items: [
+    { name: "Hot Chocolate", sizes: sz("$5.00", "$6.20"), price: "" },
+    { name: "Chai Latte", sizes: sz("$5.00", "$6.20"), price: "" },
+    { name: "Matcha Latte", sizes: sz("$5.50", "$6.50"), price: "" },
+    { name: "Beetroot Latte", sizes: sz("$5.50", "$6.50"), price: "" },
+    { name: "Turmeric Latte", sizes: sz("$5.50", "$6.50"), price: "" },
+    p("Kids Hot Chocolate", "$4.60"),
+  ]
 }, {
   title: "Tea",
-  note: "Cup $4.00 / Mug $4.50 / Pot $5.00",
-  items: [{
-    name: "English Breakfast",
-    price: ""
-  }, {
-    name: "Earl Grey",
-    price: ""
-  }, {
-    name: "Peppermint",
-    price: ""
-  }, {
-    name: "Green Tea",
-    price: ""
-  }, {
-    name: "Lemon & Ginger",
-    price: ""
-  }]
+  note: "Cup $4.20 / Mug $4.70 / Pot $5.20",
+  items: [
+    p("English Breakfast", ""), p("Earl Grey", ""), p("Peppermint", ""),
+    p("Green Tea", ""), p("Lemon & Ginger", ""), p("Baby Chino", "$2.50"),
+  ]
 }, {
   title: "Fresh Juices",
-  note: "BESA Juices",
-  items: [{
-    name: "Apple",
-    price: "$7.00"
-  }, {
-    name: "Apple-Strawberry",
-    price: "$7.00"
-  }, {
-    name: "Orange",
-    price: "$7.00"
-  }, {
-    name: "Multivitamin",
-    price: "$7.00"
-  }, {
-    name: "Green",
-    price: "$7.00"
-  }]
+  note: "BESA Juices $7.50 each",
+  items: ["Apple", "Apple-Strawberry", "Orange", "Multivitamin", "Green"].map(n => p(n, "$7.50")),
 }, {
   title: "Milkshakes",
-  note: "$8.00 each",
-  items: [{
-    name: "Vanilla",
-    price: "$8.00"
-  }, {
-    name: "Caramel",
-    price: "$8.00"
-  }, {
-    name: "Strawberry",
-    price: "$8.00"
-  }, {
-    name: "Chocolate",
-    price: "$8.00"
-  }, {
-    name: "Coffee",
-    price: "$8.00"
-  }, {
-    name: "Kids Milkshake",
-    price: "$4.60"
-  }]
+  note: "$8.50 each",
+  items: [...["Vanilla", "Caramel", "Strawberry", "Chocolate", "Coffee"].map(n => p(n, "$8.50")), p("Kids Milkshake", "$4.90")],
 }, {
   title: "Smoothies",
-  note: "$9.90 each",
-  items: [{
-    name: "Mango Tango",
-    price: "$9.90"
-  }, {
-    name: "Dragonfruit",
-    price: "$9.90"
-  }, {
-    name: "Tropical",
-    price: "$9.90"
-  }, {
-    name: "Banana-Rama",
-    price: "$9.90"
-  }, {
-    name: "Mixed Berries",
-    price: "$9.90"
-  }]
+  note: "$11.00 each",
+  items: ["Mango Tango", "Dragonfruit", "Tropical", "Banana-Rama", "Mixed Berries"].map(n => p(n, "$11.00")),
 }, {
   title: "From The Fridge",
-  items: [{
-    name: "Spring Water",
-    price: "$3.90"
-  }, {
-    name: "Coke / Coke Zero (Can)",
-    price: "$4.00"
-  }, {
-    name: "Fanta / Lemonade (Can)",
-    price: "$4.00"
-  }, {
-    name: "Ginger Beer",
-    price: "$4.90"
-  }, {
-    name: "Iced Tea (Peach/Lemon)",
-    price: "$4.90"
-  }, {
-    name: "Sparkling (San Pellegrino)",
-    price: "$4.90"
-  }, {
-    name: "Kids Apple Juice",
-    price: "$3.80"
-  }]
+  items: [
+    p("Spring Water", "$3.90"), p("Coke / Coke Zero (Can)", "$4.00"), p("Fanta / Lemonade (Can)", "$4.00"),
+    p("Ginger Beer", "$4.90"), p("Iced Tea (Peach/Lemon)", "$4.90"), p("Sparkling (San Pellegrino)", "$4.90"),
+    p("Kids Apple Juice", "$3.90"),
+  ]
 }];
 const MenuSection = () => {
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("food");
