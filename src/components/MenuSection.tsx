@@ -16,204 +16,58 @@ interface MenuSubcategory {
   items: MenuItem[];
   note?: string;
 }
+const H = "❤";
 const foodMenu: MenuSubcategory[] = [{
   title: "Breakfast Classics",
-  items: [{
-    name: "Toast with Choice of Spread",
-    description: "Sourdough/Fruit toast/Croissant/Gluten-Free with butter/strawberry jam/marmalade/vegemite",
-    price: "$9.50"
-  }, {
-    name: "Eggs on Toast (GFO)",
-    description: "Eggs your way on Sourdough toast with butter on side. +add bacon ($6)",
-    price: "$15.50"
-  }, {
-    name: "Eggs Benny (GFO)",
-    description: "Poached eggs, sautéed spinach, grilled asparagus, topped with hollandaise sauce on Turkish. +add bacon or ham or chorizo ($6) +add smoked salmon ($6.5)",
-    price: "$18.50"
-  }, {
-    name: "Big Bruschetta (GFO)",
-    description: "Halloumi, poached egg, pesto & tomato salsa and avocado with balsamic glaze & olive oil on Sourdough. +add bacon or chorizo ($6)",
-    price: "$21.50"
-  }, {
-    name: "Smashed Avo (GFO/V)",
-    description: "Smashed avocado, poached egg with extra virgin olive oil, fetta & tomato salsa, radish, sprinkle of dukkah, beetroot spread and lemon wedge on sourdough",
-    price: "$21.90"
-  }, {
-    name: "French Toast",
-    description: "Brioche toast with fresh seasonal berries, berry couli, homemade berry compote & mascarpone",
-    price: "$17.90"
-  }]
-}, {
-  title: "Sweet Treats",
-  items: [{
-    name: "Triple Stack Pancake - Biscoff & Berries",
-    description: "Fluffy pancakes with seasonal berries, banana & lotus biscoff. +add vanilla ice-cream ($3)",
-    price: "$19.90"
-  }, {
-    name: "Triple Stack Pancake - Bacon & Maple",
-    description: "Fluffy pancakes with crispy bacon and maple syrup. +add vanilla ice-cream ($3)",
-    price: "$19.90"
-  }, {
-    name: "Wafflicious",
-    description: "Authentic Belgian waffles, fresh seasonal berries, walnuts and vanilla ice-cream with choice of sauce (maple/chocolate/caramel)",
-    price: "$19.90"
-  }]
+  items: [
+    { name: "Toast with Choice of Spread", description: "Sourdough/Fruit toast/Croissant/Gluten-Free with butter/strawberry jam/marmalade/vegemite", price: "$9.50" },
+    { name: "Eggs on Toast (GFO)", description: "Eggs your way on sourdough toast, butter on side. +add bacon ($6)", price: "$16.50" },
+    { name: "Toasties (Sourdough/Croissant/G-Free)", description: "Bacon/Ham, cheese, tomato", price: "$15.90" },
+    { name: "Eggs Benny (GFO)", description: "Poached eggs, sautéed spinach, grilled asparagus, topped with hollandaise sauce on Turkish. +add bacon or ham or chorizo ($6) +add smoked salmon ($6.5)", price: "$20.50" },
+    { name: "Big Bruschetta (GFO)", description: "Halloumi, poached egg, pesto & tomato salsa, avocado with balsamic glaze & olive oil with sourdough", price: "$24.90" },
+    { name: "Smashed Avo (GFO/V)", description: "Smashed avocado, poached egg with olive oil, fetta & tomato salsa, sprinkle of dukkah, beetroot spread, lemon wedge with sourdough", price: "$24.90", tag: H },
+    { name: "Fritters Hill (GFO)", description: "Housemade corn fritters, smashed avocado, poached egg, pesto & tomato salsa, roquette with beetroot spread. +add bacon or chorizo ($6)", price: "$23.90", tag: H },
+    { name: "Omelette", description: "3 eggs with toast on side — Ham & Cheese / Mushroom & Spinach / Chorizo & Avocado", price: "$20.90" },
+  ]
 }, {
   title: "Signature Dishes",
-  items: [{
-    name: "1839 Feast",
-    description: "Eggs your way, bacon, hashbrown, avocado, grilled tomato, halloumi, pork sausage, mushroom, butter & tomato chutney with a toast",
-    price: "$28.90",
-    tag: "Popular"
-  }, {
-    name: "Super Bowl (GFO/V)",
-    description: "Fresh spinach, organic tricolour quinoa, grilled asparagus, sautéed mushroom, avocado, beetroot dip, grilled halloumi & tomato salsa with a toast",
-    price: "$23.90"
-  }, {
-    name: "Fritters Hill (GFO)",
-    description: "Homemade corn fritters, smashed avocado poached egg, pesto & tomato salsa, roquette with beetroot spread. +add bacon or chorizo ($6)",
-    price: "$21.90"
-  }, {
-    name: "Shakshuka 1839",
-    description: "A hearty bowl of spiced tomato and capsicum sauce, topped with soft-poached egg, creamy avocado, fresh baby spinach and crumbled feta, served with crusty toast",
-    price: "$19.90"
-  }]
+  items: [
+    { name: "1839 Feast", description: "Eggs your way, bacon, hashbrown, avocado, grilled tomato, halloumi, pork sausages, mushroom & tomato chutney with a toast", price: "$33.90", tag: H },
+    { name: "Shakshuka (GFO)", description: "A hearty bowl of spiced tomato and capsicum sauce, topped with soft-poached egg, creamy avocado, fresh baby spinach and crushed feta, served with crusty toast", price: "$21.90", tag: H },
+    { name: "Turkish Eggs (Cilbir)", description: "Soft poached eggs nestled in creamy garlic yoghurt with smokey tomato and pepper sauce, finished with spicy chilli oil & fresh herbs on Turkish toast", price: "$20.90", tag: H },
+  ]
 }, {
-  title: "Omelettes",
-  note: "Toast on side",
-  items: [{
-    name: "Ham & Cheese",
-    price: "$17.90"
-  }, {
-    name: "Mushroom & Spinach",
-    price: "$17.90"
-  }, {
-    name: "Chorizo & Avocado",
-    price: "$17.90"
-  }]
+  title: "Sweet Treats",
+  items: [
+    { name: "Biscoff Pancake", description: "Triple stack pancakes with seasonal berries, banana, Lotus Biscoff biscuit & maple syrup. +add vanilla ice-cream ($3)", price: "$22.50", tag: H },
+    { name: "Pistachio Pancake", description: "Triple stack pancakes with seasonal berries, banana, crushed pistachio. +add vanilla ice-cream ($3)", price: "$22.50", tag: H },
+    { name: "Wafflicious", description: "Authentic Belgian waffle, fresh berries, walnuts and vanilla ice-cream with choice of sauce (biscoff/pistachio/maple)", price: "$19.90" },
+    { name: "French Toast", description: "Brioche toast with fresh seasonal berries, berry couli, housemade berry compote & mascarpone", price: "$20.90", tag: H },
+    { name: "Granola Bowl", description: "Creamy vanilla yoghurt, crunchy granola, honey, housemade berry compote, seasonal berries and fruit", price: "$16.50" },
+  ]
 }, {
   title: "Breaky Burgers",
   note: "Turkish/Brioche bun",
-  items: [{
-    name: "Bacon & Egg (GFO)",
-    description: "Bacon, fried egg, tomato, rocket, garlic aioli & tom-relish",
-    price: "$20.50"
-  }, {
-    name: "Halloumi & Egg (GFO)",
-    description: "Halloumi, fried egg, avocado, rocket, garlic aioli & relish",
-    price: "$20.50"
-  }, {
-    name: "Hash-Stack (V)",
-    description: "Hashbrown, bacon, fried egg, rocket, aioli, tasty cheese and relish",
-    price: "$21.50"
-  }, {
-    name: "Double Breaky Burger",
-    description: "Double bacon, double fried egg, hashbrown, tomato, rocket, aioli and relish",
-    price: "$24.90"
-  }]
+  items: [
+    { name: "Bacon & Egg (GFO)", description: "Bacon, fried egg, tomato, rocket, garlic aioli & tom relish", price: "$22.90" },
+    { name: "Halloumi & Egg (GFO)", description: "Halloumi, fried egg, avocado, rocket, garlic aioli & relish", price: "$23.90" },
+    { name: "Hash-Stack (V)", description: "Hashbrown, bacon, fried egg, aioli, rocket, tasty cheese and relish", price: "$24.90", tag: H },
+  ]
 }, {
-  title: "Burgers",
-  note: "All burgers on brioche bun with waffle fries",
-  items: [{
-    name: "Angus Beef Burger",
-    description: "Beef patty, bacon, cheese, onion, tomato, pickle, lettuce, garlic aioli, mustard & tomato sauce",
-    price: "$24.90"
-  }, {
-    name: "Southern Chicken Burger",
-    description: "Fried southern style crispy chicken, cheese, avocado, tomato, onion, lettuce, cucumber & garlic aioli",
-    price: "$23.90"
-  }, {
-    name: "Veggie Burger",
-    description: "Grilled halloumi, avocado, tomato, onion, cucumber, lettuce, garlic aioli & pesto",
-    price: "$22.90"
-  }]
+  title: "Bowls & Salads",
+  items: [
+    { name: "Super Bowl (GFO/V)", description: "Fresh spinach, organic quinoa, grilled asparagus, roasted pumpkin, avocado, beetroot dip, grilled halloumi & tomato salsa with a toast", price: "$26.90" },
+    { name: "Chicken & Avocado Salad (GFO)", description: "Grilled chicken, grilled asparagus, avocado, roasted pumpkin, cucumber, cherry tomato, mix leaves with extra virgin olive oil & drizzle of balsamic glaze", price: "$26.90", tag: H },
+    { name: "Pumpkin & Fetta Bowl (V)", description: "Roast pumpkin, rocket, marinated fetta, avocado, walnut, organic quinoa, mixed pepita and nuts, drizzled with balsamic glaze & olive oil", price: "$24.90", tag: H },
+  ]
 }, {
-  title: "Pasta",
-  note: "+add prawns $6.0 | +add chicken $5.0 | +add chorizo $5.0",
-  items: [{
-    name: "Chilli & Garlic Linguine",
-    description: "Fresh chilli, garlic, olive oil, parmesan cheese, rocket and parsley with garlic bread",
-    price: "$20.50"
-  }, {
-    name: "Penne Pesto",
-    description: "Basil pesto, sun-dried tomatoes, rocket, lemon juice, parmesan cheese with garlic bread",
-    price: "$20.50"
-  }]
-}, {
-  title: "Salads & Mains",
-  items: [{
-    name: "Chicken & Avocado Salad",
-    description: "Grilled chicken, grilled asparagus, avocado, roasted pumpkin, cucumber, cherry tomato, mix leaves with extra virgin olive oil & drizzle of balsamic glaze",
-    price: "$20.50"
-  }, {
-    name: "Spiced Prawn Curry",
-    description: "Juicy prawns in a rich golden creamy curry, infused with fresh spices with basmati rice on side",
-    price: "$23.90"
-  }, {
-    name: "Chorizo & Chicken Gumbo",
-    description: "One pot slow cooked cajun chicken, chorizo, corn, capsicum served with greek yoghurt and basmati rice on side",
-    price: "$22.50"
-  }]
-}, {
-  title: "Sides",
-  items: [{
-    name: "Bowl of Waffle Fries",
-    description: "With tomato sauce",
-    price: "$11.90"
-  }, {
-    name: "Herb & Garlic Bread (5pcs)",
-    description: "House-made herb and garlic bread toasted",
-    price: "$11.90"
-  }, {
-    name: "Tomato Bruschetta",
-    description: "Basil pesto and tomato salsa with drizzle of extra virgin olive oil & balsamic glaze on sourdough toast",
-    price: "$13.90"
-  }, {
-    name: "Mozzarella Cheese Sticks (6pcs)",
-    description: "Cheesy strings of mozzarella, coated with crispy breadcrumb, drizzled with garlic aioli",
-    price: "$13.90"
-  }]
-}, {
-  title: "For Little Champions",
-  note: "All kids meals $12.90",
-  items: [{
-    name: "Kids Pancake",
-    description: "Strawberry & maple",
-    price: "$12.90"
-  }, {
-    name: "Kids Bacon & Egg",
-    description: "Poached",
-    price: "$12.90"
-  }, {
-    name: "Kids Penne Napolitana",
-    price: "$12.90"
-  }, {
-    name: "Kids Waffle",
-    description: "Choc sauce & ice-cream",
-    price: "$12.90"
-  }, {
-    name: "Chicken Nuggets & Chips",
-    description: "With ketchup",
-    price: "$12.90"
-  }]
-}, {
-  title: "Add Ons / Sides",
-  items: [{
-    name: "Relish / Hollandaise / Beetroot Dip",
-    price: "$2.00"
-  }, {
-    name: "Egg / Spinach / Tomato / Hashbrown",
-    price: "$3.50"
-  }, {
-    name: "Avocado / Mushrooms / Fetta",
-    price: "$5.00"
-  }, {
-    name: "Ham / Bacon / Chorizo / Halloumi",
-    price: "$6.00"
-  }, {
-    name: "Smoked Salmon",
-    price: "$6.50"
-  }]
+  title: "Kids Menu",
+  note: "$14.90 each",
+  items: [
+    { name: "Kids Bacon & Egg (Poached) on Toast", price: "$14.90" },
+    { name: "Kids Pancake", description: "Strawberry & maple", price: "$14.90" },
+    { name: "Kids Waffle", description: "Choc sauce & ice-cream", price: "$14.90" },
+  ]
 }];
 const cakesMenu: MenuSubcategory[] = [{
   title: "Cakes & Pastries",
@@ -566,7 +420,7 @@ const MenuSection = () => {
                           <span className="font-medium text-foreground">
                             {item.name}
                           </span>
-                          {item.tag}
+                          {item.tag && <span className="text-accent text-sm" aria-label="Favourite">{item.tag}</span>}
                         </div>
                         {item.description && <p className="text-muted-foreground text-sm mt-1">
                             {item.description}
